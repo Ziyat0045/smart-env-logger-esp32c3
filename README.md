@@ -2,7 +2,7 @@
 
 EGB 4143 Real-Time Embedded Systems, Universiti Teknologi PETRONAS, September 2026 semester.
 
-**Student:** [Your name] ([Student ID])  
+**Student:** ZiyatZubaidi Bin Hasbullah (Student ID 22005634)  
 **Firmware version:** 2 (see `PROJECT_VER` in `CMakeLists.txt`)
 
 An IoT environment monitor built on an ESP32-C3. It measures temperature and humidity with a DHT11, shows them on an OLED, raises local and cloud alerts when limits are exceeded, and is monitored and controlled through ESP RainMaker. The firmware is written in ESP-IDF (no Arduino) and structured as FreeRTOS tasks that communicate through queues, an event group and a mutex, with no polling delays.

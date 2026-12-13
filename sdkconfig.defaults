@@ -1,0 +1,38 @@
+CONFIG_IDF_TARGET="esp32c3"
+CONFIG_APP_REPRODUCIBLE_BUILD=y
+
+# Flash, partitions, optimisation (firmware is ~1.6 MB, two OTA slots)
+CONFIG_ESPTOOLPY_FLASHSIZE_4MB=y
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"
+CONFIG_COMPILER_OPTIMIZATION_SIZE=y
+
+# Console on the native USB port so GPIO20/21 are free for the DHT11 and button
+CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG=y
+
+# RainMaker: assisted claiming (done by the phone app during BLE provisioning).
+# This gives the node admin access, which ESP Insights needs.
+CONFIG_ESP_RMAKER_ASSISTED_CLAIM=y
+CONFIG_ESP_RMAKER_LOCAL_CTRL_AUTO_ENABLE=y
+
+# OTA rollback: a new image that never marks itself valid is reverted
+CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE=y
+
+# BLE provisioning for the RainMaker phone apps
+CONFIG_BT_ENABLED=y
+CONFIG_BT_NIMBLE_ENABLED=y
+
+# The RainMaker OTA check runs from the FreeRTOS timer task and does TLS work.
+# The default timer stack is too small and causes a stack protection fault.
+CONFIG_FREERTOS_TIMER_TASK_STACK_DEPTH=4096
+
+# ESP Insights over MQTT, with command/response and crash dumps
+CONFIG_ESP_INSIGHTS_ENABLED=y
+CONFIG_ESP_INSIGHTS_TRANSPORT_MQTT=y
+CONFIG_ESP_INSIGHTS_CMD_RESP_ENABLED=y
+CONFIG_DIAG_ENABLE_METRICS=y
+CONFIG_DIAG_ENABLE_HEAP_METRICS=y
+CONFIG_DIAG_ENABLE_WIFI_METRICS=y
+CONFIG_DIAG_ENABLE_VARIABLES=y
+CONFIG_DIAG_ENABLE_NETWORK_VARIABLES=y
+CONFIG_ESP_COREDUMP_ENABLE_TO_FLASH=y

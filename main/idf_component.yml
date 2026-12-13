@@ -1,0 +1,6 @@
+dependencies:
+  esp-idf-lib/dht: "^1.1.5"
+  espressif/esp_rainmaker: "*"
+  espressif/rmaker_common: "*"
+  espressif/rmaker_app_network: ">=1.4.0"
+  espressif/rmaker_app_insights: "^1.0.0"
